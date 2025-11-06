@@ -1,0 +1,33 @@
+# Lunch Calendar ETL Configuration
+
+# PDF Calendar URL
+# Replace with the actual URL to download the PDF meal calendar
+pdf_url: "https://example.com/meal-calendar.pdf"
+
+# Schedule Configuration
+schedule:
+  # Run X days before the start of each month
+  days_before_month: 3
+  # Time of day to run (24-hour format)
+  run_time: "09:00"
+
+# Output Configuration
+output:
+  # Output directory for extracted data
+  output_dir: "./output"
+  # Output format: csv or json
+  format: "csv"
+  # Output filename pattern (will append date)
+  filename_pattern: "meal_calendar_{year}_{month}"
+
+# PDF Processing Configuration
+pdf_processing:
+  # Download directory for PDFs
+  download_dir: "./downloads"
+  # Keep downloaded PDFs after processing
+  keep_pdfs: true
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_file: "./logs/calendar_etl.log"
